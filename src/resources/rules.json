@@ -1,0 +1,22 @@
+[
+  {
+    "destination": "GERMANY",
+    "passportCountry": "INDIA",
+    "purpose": "TOURIST",
+    "maxStayDuration": 90,
+    "visaRequired": true,
+    "visaType": "SCHENGEN",
+    "documents": ["PASSPORT", "PHOTOGRAPH", "BANK_STATEMENT"],
+    "processingDays": 15
+  },
+  {
+    "destination": "UK",
+    "passportCountry": "USA",
+    "purpose": "TOURIST",
+    "maxStayDuration": 180,
+    "visaRequired": false,
+    "visaType": "VISA_FREE",
+    "documents": ["PASSPORT"],
+    "processingDays": 0
+  }
+]
