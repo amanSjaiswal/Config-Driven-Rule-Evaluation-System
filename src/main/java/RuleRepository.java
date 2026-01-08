@@ -22,9 +22,8 @@ public class RuleRepository {
             .filter(r -> r.getPurpose() == purpose)
             .collect(Collectors.toList());
 
-        // Check for 'Multiple Rule Conflict' as per assignment requirements
         if (matches.size() > 1) {
-            System.err.println("⚠️ Warning: Multiple conflicting rules found for this route!");
+            System.err.println(" Warning: Multiple conflicting rules found for this route!");
         }
 
         return matches.stream().findFirst();

@@ -13,7 +13,7 @@ public class RuleLoader {
 
     public static List<VisaRule> loadRules(String filePath) {
         Gson gson = new Gson();
-        // Using try-with-resources to ensure the file is closed automatically
+        
         try (Reader reader = new FileReader(filePath)) {
             // This 'TypeToken' tells GSON how to handle the List of VisaRules
             Type listType = new TypeToken<ArrayList<VisaRule>>(){}.getType();
