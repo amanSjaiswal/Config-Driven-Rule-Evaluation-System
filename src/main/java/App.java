@@ -40,7 +40,9 @@ public class App {
                 // Process Request
                 VisaDecision decision = evaluator.evaluate(destination, passport, purpose, duration);
                 System.out.println("Processing your request....");
+                System.out.println("-----------------------------------------");
                 System.out.println( "the DTOs object string  ---->"+decision.toString());
+                System.out.println("-----------------------------------------");
                 // Display Output
                 printResult(decision);
 
@@ -59,8 +61,9 @@ public class App {
     }
 
     private static void printResult(VisaDecision d) {
-      
+        System.out.println("-----------------------------------------");
         System.out.println("        DECISION RESULT             ");
+        System.out.println("-----------------------------------------");
       
         System.out.println("Visa Required: " + (d.isVisaRequired() ? "YES" : "NO "));
         System.out.println("Visa Type:     " + d.getVisaType());

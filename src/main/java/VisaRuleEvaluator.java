@@ -26,17 +26,17 @@ public class VisaRuleEvaluator {
         
         Optional<VisaRule> ruleOpt = repository.findRule(dest, passport, purpose);
 
-        // 2. Use Optional to handle the "No rule found" scenario
+        // Use Optional to handle the "No rule found" scenario
         return ruleOpt.map(rule -> {
             
-            // Scenario: Stay duration exceeds maximum allowed by the rule
+        
             if (duration > rule.getMaxStayDuration()) {
                 return new VisaDecision(true, rule.getVisaType(), rule.getDocuments(), 
                     rule.getProcessingDays(), 
                     Collections.singletonList("Stay exceeds maximum allowed duration of " + rule.getMaxStayDuration() + " days."));
             }
 
-            // Normal case: Return the decision from the config
+            // Normal case
             return new VisaDecision(
                 rule.isVisaRequired(),
                 rule.getVisaType(),
@@ -46,7 +46,7 @@ public class VisaRuleEvaluator {
             );
 
         }).orElseGet(() -> 
-            // Scenario: No rule found in the JSON config
+            // no rule found
             new VisaDecision(true, VisaType.UNKNOWN, Collections.emptyList(), 0, 
                 Collections.singletonList("No visa rule found for this specific route. Please consult the embassy."))
         );
