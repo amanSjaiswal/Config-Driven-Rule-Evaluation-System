@@ -39,12 +39,13 @@ public class App {
 
                 // Process Request
                 VisaDecision decision = evaluator.evaluate(destination, passport, purpose, duration);
-
+                System.out.println("Processing your request....");
+                System.out.println( "the DTOs object string  ---->"+decision.toString());
                 // Display Output
-                //printResult(decision);
+                printResult(decision);
 
-               System.out.println("        DECISION RESULT             ");
-               System.out.println( decision.toString());
+              // System.out.println("        DECISION RESULT             ");
+               
 
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: Invalid Input. Please use the exact names from the Enums.");
